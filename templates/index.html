@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>TA-12 | Time Series Konsumsi Listrik</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <h1>Analisis Time Series Konsumsi Listrik</h1>
+    <p>Household Electric Power Consumption (Kaggle)</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Statistik Ringkas</h2>
+        <ul>
+            <li>Total Data: <b>{{ stats.total }}</b></li>
+            <li>Rata-rata: <b>{{ stats.mean }} kW</b></li>
+            <li>Minimum: <b>{{ stats.min }} kW</b></li>
+            <li>Maksimum: <b>{{ stats.max }} kW</b></li>
+            <li>Standar Deviasi: <b>{{ stats.std }}</b></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Visualisasi Time Series</h2>
+        <img src="{{ url_for('static', filename='plots/timeseries.png') }}">
+    </div>
+
+    <div class="card">
+        <h2>Rata-rata Bulanan</h2>
+        <img src="{{ url_for('static', filename='plots/monthly_avg.png') }}">
+    </div>
+
+    <div class="card">
+        <h2>Dekomposisi Time Series</h2>
+        <img src="{{ url_for('static', filename='plots/decomposition.png') }}">
+    </div>
+
+</div>
+
+<footer>
+    <p>TA-12 Pemodelan & Simulasi | EDA Journal</p>
+</footer>
+
+</body>
+</html>
